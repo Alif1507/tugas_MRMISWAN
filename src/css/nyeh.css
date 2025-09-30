@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Milonga&display=swap");
+
+.bgj {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #2c3e50;
+  color: white;
+  padding-bottom: 5rem;
+  padding-top: 5rem;
+  position: relative;
+}
+
+.marquee-container {
+  overflow: hidden;
+  padding: 50px 0;
+  position: relative;
+}
+
+.testimoni-track {
+  display: flex;
+  gap: 30px;
+  animation: scroll 20s linear infinite;
+}
+
+.cardd {
+  min-width: 250px;
+  padding: 20px;
+  margin-left: 30px;
+  margin-right: 30px;
+  text-align: left;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.cardd h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.cardd p {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #ecf0f1;
+}
+
+.stars {
+  color: gold;
+  font-size: 18px;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.koki {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 4rem;
+}
+
+.paragkoki {
+  max-width: 438px;
+}
+
+.paragKoki p {
+  font-size: 24px;
+
+}
+
+.overview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 10rem;
+  margin-right: 10rem;
+  gap: 10rem;
+}

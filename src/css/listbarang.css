@@ -1,0 +1,181 @@
+/* ====== Base ====== */
+:root{
+  --text:#0f172a;         /* slate-900 */
+  --muted:#6b7280;        /* gray-500 */
+  --card:#ffffff;
+  --line:#e5e7eb;         /* gray-200 */
+  --accent:#f59e0b;       /* amber-500 */
+  --accent-600:#d97706;   /* amber-600 */
+  --ring: rgba(245,158,11,.35);
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  color:var(--text);
+  background:#fff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.container{
+  max-width: 1200px;
+  margin: 12px auto 64px;
+  padding: 0 20px;
+  position: relative;
+  margin-top: 100px;
+}
+
+/* ====== Breadcrumb ====== */
+.breadcrumb{
+  color:var(--muted);
+  font-size:14px;
+  margin: 4px 0 12px;
+}
+
+/* ====== Hero ====== */
+.main{
+  display:grid;
+  grid-template-columns: 560px 1fr;
+  align-items:center;
+  gap:28px;
+  position: absolute;
+  margin-bottom:36px;
+}
+
+.main-img{
+  width:100%;
+  aspect-ratio: 4/3;
+  border-radius: 16px;
+  object-fit: cover;
+  
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  animation: floatY 7s ease-in-out infinite;
+}
+@keyframes floatY{
+  0%,100%{ transform: translateY(4px) }
+  50%{ transform: translateY(-4px) }
+}
+
+.info h1{
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 0 0 6px;
+  line-height:1.1;
+}
+.badge{
+  display:inline-block;
+  background:#f6a623;
+  color:#fff;
+  font-weight:700;
+  font-size:12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  letter-spacing:.2px;
+}
+.price{
+  font-size: clamp(24px, 3.6vw, 36px);
+  font-weight:800;
+  margin-top: 14px;
+}
+
+/* ====== Cards ====== */
+.cards{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap:28px;
+  margin-top: 500px;
+}
+
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(12px) }
+  to{ opacity:1; transform:none }
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  text-align:center;
+  box-shadow: 0 6px 18px rgba(0,0,0,.04);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  animation: fadeUp .45s ease forwards;
+  opacity:0;
+}
+.card:nth-child(1){animation-delay:.05s}
+.card:nth-child(2){animation-delay:.12s}
+.card:nth-child(3){animation-delay:.19s}
+.card:nth-child(4){animation-delay:.26s}
+
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0,0,0,.08);
+  border-color:#d1d5db;
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+.text p{ margin:6px 0 }
+.text .small{ color:var(--muted) }
+
+/* ====== Button (amber pill + soft ripple) ====== */
+button{
+  display:inline-block;
+  background:var(--accent);
+  color:#fff;
+  font-weight:800;
+  font-size:14px;
+  padding: 10px 28px;
+  border:none;
+  border-radius: 28px;
+  cursor:pointer;
+  margin-top:14px;
+  box-shadow: 0 6px 16px var(--ring);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, opacity .18s ease;
+  position:relative;
+  overflow:hidden;
+  outline:none;
+}
+button:hover{
+  background:var(--accent-600);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px var(--ring);
+}
+button:active{ transform:none; opacity:.96 }
+button:focus-visible{ box-shadow:0 0 0 3px rgba(245,158,11,.35), 0 8px 18px var(--ring) }
+
+button::after{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,.35), transparent 40%);
+  opacity:0; transform: scale(0);
+  transition: opacity .35s ease, transform .35s ease;
+  pointer-events:none;
+}
+button.is-rippling::after{ opacity:1; transform:scale(2.2) }
+
+/* ====== Responsive ====== */
+@media (max-width: 1100px){
+  .main{ grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 900px){
+  .main{ grid-template-columns: 1fr; gap:18px }
+  .info{ order:-1 }
+  .cards{ grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 520px){
+  .cards{ grid-template-columns: 1fr }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .main-img, .card{ animation:none }
+  .card{ opacity:1 }
+}

@@ -1,0 +1,217 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fff;
+}
+.na {
+  position: relative;
+  height: 800px;
+}
+
+
+.wave {
+  position: absolute;
+  width: 100%;
+  height: 150px;
+  left: 0;
+  top: 60%;
+  z-index: 0;
+}
+
+
+
+.baratas {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    z-index: 1000;
+}
+
+.baratas .ijo {
+    background-color: #2C3E50;
+    height: 5px;
+}
+
+.baratas .oren {
+    background-color: #E67E22;
+    height: 5px ;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 50px;
+    border-bottom: 1.2px solid #ddd;
+    backdrop-filter: blur(10px);
+    background-color: transparent;
+    position: fixed;
+    width: 100vw;
+    z-index: 99;
+}
+
+.sebelah_kiri {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.sebelah_kiri img {
+    width: 60px;
+    height: auto;
+}
+
+.sebelah_kiri h1 {
+    font-family: "Milonga", serif;
+    font-size: 40px;
+    font-weight: 590;
+    color: #E67E22;
+}
+
+.Tengah {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    transition: 0.3 ease;
+    z-index: 10;
+    gap: 45px;
+}
+
+.Tengah a {
+  color: #E67E22;
+  transition: 0.5s ease;
+  font-family: "Manrope", sans-serif;
+  font-weight: 1000;
+  cursor: pointer; text-decoration: none;
+}
+
+.Tengah a:hover {
+  color: #E67E22;
+  transform: scale(1.1);
+}
+
+.Home::before{
+  content: '';
+  background-color: #2C3E50;
+  height: 1.3px;
+  width: 0;
+  position: absolute;
+  bottom: 0;
+  transition: .5s; 
+  top: 20px;
+}
+
+.Home:hover::before {
+  width: 100%;
+}
+
+.Makan::before{
+  content: '';
+  background-color: #2C3E50;
+  height: 1.3px;
+  width: 0;
+  position: absolute;
+  bottom: 0;
+  transition: .5s; 
+  top: 20px;
+}
+
+.Makan:hover::before {
+  width: 100%;
+}
+
+.About::before{
+  content: '';
+  background-color: #2C3E50;
+  height: 1.3px;
+  width: 0;
+  position: absolute;
+  bottom: 0;
+  transition: .5s; 
+  top: 20px;
+}
+
+.About:hover::before {
+  width: 100%;
+}
+
+.Contact::before{
+  content: '';
+  background-color: #2C3E50;
+  height: 1.3px;
+  width: 0;
+  position: absolute;
+  bottom: 0;
+  transition: .5s; 
+  top: 20px;
+}
+
+.Contact:hover::before {
+  width: 100%;
+}
+
+.sebelah_kanan {
+  background-color: #e87722;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.sebelah_kanan:hover {
+  background-color: #2C3E50;
+  color: #fff;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 80px;
+  gap: 50px;
+}
+
+.hero-text {
+  margin-left: 150px;
+  margin-top: 100px;
+}
+
+.hero-text h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: 55px;
+  line-height: 1.2;
+  color: #000;
+}
+
+.hero-text .highlight {
+  color: #E67E22; /* warna oranye */
+}
+
+.hero-text .brand {
+  font-family: "Milonga", serif;
+  font-weight: normal;
+}
+
+.hero-text p {
+  margin-top: 18px;
+  font-size: 16.5px;
+  color: #333;
+}
+
+.hero-image img {
+  max-width: 900px;
+  height: auto;
+  display: block;
+  margin-top: 50px;
+}
+
+.hero-text .edit {
+  font-family: "Milonga", serif;
+}
