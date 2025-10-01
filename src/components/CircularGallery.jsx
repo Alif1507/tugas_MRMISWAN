@@ -338,7 +338,7 @@ class App {
       { image: `foto/Untitled 2.png`, text: 'Alvin' },
       { image: `foto/Untitled 3.png`, text: 'Arlita' },
       { image: `foto/Untitled 4.png`, text: 'Ferlinda' },
-      { image: `foto/Untitled 5.png`, text: 'Fazo' },
+      { image: `foto/pajo.jpg`, text: 'Fazo' },
       { image: `foto/Untitled 6.png`, text: 'Alif' },
       { image: `foto/Rectangle 49.png`, text: 'Natan' },
     ];
